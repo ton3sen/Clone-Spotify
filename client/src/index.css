@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --font-primary: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  /* Harmonious Dark Palette */
+  --bg-base: #070708;
+  --bg-surface: #121214;
+  --bg-surface-hover: #1e1e22;
+  --bg-card: #18181c;
+  --bg-card-hover: #26262b;
+  --border-color: rgba(255, 255, 255, 0.06);
+  
+  /* Spotify Brand Premium Colors */
+  --color-primary: #1db954;
+  --color-primary-gradient: linear-gradient(135deg, #1db954 0%, #159e43 100%);
+  --color-accent-blue: #2d82b7;
+  --color-accent-purple: #8338ec;
+  
+  /* Text colors */
+  --text-main: #ffffff;
+  --text-secondary: #b3b3b3;
+  --text-muted: #727272;
+  
+  /* Transitions */
+  --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Glassmorphism */
+  --glass-bg: rgba(18, 18, 20, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  user-select: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* App Layout Grid */
+.app-container {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  grid-template-rows: 1fr 90px;
+  grid-template-areas: 
+    "sidebar main"
+    "player player";
+  height: 100vh;
+  width: 100vw;
+  background-color: var(--bg-base);
+  padding: 8px 8px 0 8px;
+  gap: 8px;
+}
+
+/* Interactive Elements & Hover Effects */
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+  color: inherit;
+  transition: var(--transition-fast);
+}
+
+.btn-primary {
+  background: var(--color-primary-gradient);
+  color: #000000;
+  font-weight: 700;
+  padding: 12px 32px;
+  border-radius: 500px;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(29, 185, 84, 0.3);
+}
+
+.btn-primary:hover {
+  transform: scale(1.04);
+  box-shadow: 0 6px 20px rgba(29, 185, 84, 0.5);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-outline {
+  border: 1px solid var(--text-muted);
+  color: var(--text-main);
+  font-weight: 700;
+  padding: 10px 24px;
+  border-radius: 500px;
+  font-size: 14px;
+}
+
+.btn-outline:hover {
+  border-color: var(--text-main);
+  transform: scale(1.02);
+}
+
+/* Animations */
+@keyframes pulseGlow {
+  0% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.8; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-slideup {
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.music-wave {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+}
+
+.music-wave-bar {
+  width: 3px;
+  background-color: var(--color-primary);
+  border-radius: 3px;
+  animation: wave 1.2s ease-in-out infinite alternate;
+}
+
+.music-wave-bar:nth-child(2) { animation-delay: 0.2s; height: 60%; }
+.music-wave-bar:nth-child(3) { animation-delay: 0.4s; height: 30%; }
+.music-wave-bar:nth-child(4) { animation-delay: 0.6s; height: 80%; }
+
+@keyframes wave {
+  0% { height: 20%; }
+  100% { height: 100%; }
+}
